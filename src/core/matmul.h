@@ -8,7 +8,7 @@ namespace core_ggml {
 // accumulation error. Request F32 accumulation consistently on GPU backends.
 static inline ggml_tensor* mul_mat(ggml_context* ctx, ggml_tensor* a, ggml_tensor* b) {
     ggml_tensor* out = ggml_mul_mat(ctx, a, b);
-    ggml_mul_mat_set_prec(out, GGML_PREC_F32);
+    ggml_prec_set_acc(out, GGML_PREC_F32);
     return out;
 }
 
